@@ -86,6 +86,7 @@ def run(*, dry_run: bool = False, offline_dir: str | None = None, env: dict[str,
             if github.file(relative, main_sha) != content:
                 raise ValueError(f"Server {relative} differs from GitHub main")
     registry = json.loads(files["documents/documents.json"])
+    registry["documents"] = [d for d in registry["documents"] if d.get("kind") != "supplied_private"]
     # A shared source can govern requirements on another chain without supplying
     # that chain's dates. Changing only the target entry's URL ends inheritance.
     documents_by_id = {document["id"]: document for document in registry["documents"]}

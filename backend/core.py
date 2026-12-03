@@ -40,7 +40,9 @@ def apply_document_links(plans: dict, registry: dict) -> list[str]:
         google_id = google_document_id(document.get("url"))
         if not isinstance(doc_id, str) or not re.fullmatch(r"[a-z0-9-]+", doc_id) or doc_id in ids:
             errors.append(f"{at}.id: missing or duplicate slug")
-        if not google_id:
+        if document.get("kind") == "supplied_private" and (document.get("automatic_check_enabled") is not False or not re.fullmatch(r"[a-f0-9]{64}", document.get("sha256", ""))):
+            errors.append(f"{at}: private source requires a hash and disabled checks")
+        if not google_id and document.get("kind") != "supplied_private":
             errors.append(f"{at}.url: must be a Google Doc link")
         sources = document.get("track_sources")
         if not document.get("name") or not isinstance(sources, list) or not sources:
@@ -58,7 +60,8 @@ def apply_document_links(plans: dict, registry: dict) -> list[str]:
             if reference is None:
                 reference = {"label": source["label"], "visibility": "restricted"}
                 track["sources"].append(reference)
-            reference["url"] = document["url"]
+            if document.get("url"):
+                reference["url"] = document["url"]
     return errors
 
 
@@ -114,7 +117,7 @@ def apply_track_proposal(plans: dict, document: dict, proposal: dict) -> dict:
             raise ValueError(f"{document['id']}: track identity or phases changed unexpectedly")
         prime, index = match
         original = prime["tracks"][index]
-        for key in ("name", "facet", "kind", "instance", "visible", "rate_limit_metadata", "exposure_source", "onchain_source", "skyeco_url", "skyeco_label"):
+        for key in ("name", "facet", "kind", "instance", "visible", "rate_limit_metadata", "exposure_source", "exposure_group_id", "exposure_group_phase_ids", "pilot_id", "onchain_source", "skyeco_url", "skyeco_label"):
             if original.get(key) != revised.get(key):
                 raise ValueError(f"{document['id']}: {track_id}.{key} needs manual review")
         sources = revised.get("sources")
