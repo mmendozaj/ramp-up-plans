@@ -27,7 +27,8 @@ export function applyDocumentLinks(plans, registry) {
     const at = `documents[${index}]`;
     const googleId = googleDocumentId(document.url);
     if (!/^[a-z0-9-]+$/.test(document.id ?? "") || ids.has(document.id)) errors.push(`${at}.id: missing or duplicate slug`);
-    if (!googleId) errors.push(`${at}.url: must be a Google Doc link`);
+    if (document.kind === "supplied_private" && (document.automatic_check_enabled !== false || !/^[a-f0-9]{64}$/.test(document.sha256 ?? ""))) errors.push(`${at}: private source requires a hash and disabled checks`);
+    if (!googleId && document.kind !== "supplied_private") errors.push(`${at}.url: must be a Google Doc link`);
     if (!document.name || !Array.isArray(document.track_sources) || !document.track_sources.length) {
       errors.push(`${at}: name and at least one track source are required`);
       continue;
@@ -46,7 +47,7 @@ export function applyDocumentLinks(plans, registry) {
         reference = { label: source.label, visibility: "restricted" };
         track.sources.push(reference);
       }
-      reference.url = document.url;
+      if (document.url) reference.url = document.url;
     }
   }
   return errors;

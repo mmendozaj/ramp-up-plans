@@ -190,3 +190,23 @@ The document worker preserves these independently reviewed conditional targets;
 changing or deleting them requires manual review. Restart the worker after
 deploying this code. Forum links are plan references, rather than Google Doc
 watcher entries; this update does not claim automatic forum monitoring.
+
+## Supplied private NFAT plan — November 27 integration
+
+The Osero Prime and Sky-owned Halo NFAT tracks preserve the supplied November 16
+plan as tentative phases. Their `supplied_private` source record stores a checksum
+and date, without document text or an invented URL. Both checkers skip these
+records and make no export/model request for them. When the source becomes public,
+replace the private record with its Google Doc URL and review the reconciliation.
+NFAT identity mappings remain explicitly pending; no attestation was added.
+The Mainnet/Base exposure group applies to Mainnet phases 4–6 and Base phases;
+it does not retroactively replace the early Mainnet-only requirements.
+
+## December 3 NFAT release
+
+Plan version `2026-12-03.1` follows the private plan received December 1.
+Principal repayment is fixed at 50M / 50M per day in every phase. Only
+subscription and issuance grow; interest keys remain 1M / 1M per day.
+Tracks now map to exact Ethereum stores and verified helper keys. Those
+identities do not imply registration, activation, phase clearance or execution.
+Private-source fetching remains disabled; no attestations were changed.

@@ -85,6 +85,7 @@ async function main() {
     throw new Error("--accept-ids requires --accept and at least one document ID");
   }
   const registry = await loadDocuments();
+  registry.documents = registry.documents.filter(document => document.kind !== "supplied_private");
   const baselinePath = path.join(root, "documents/baseline.json");
   const baseline = JSON.parse(await readFile(baselinePath, "utf8"));
   const textById = new Map();

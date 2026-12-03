@@ -221,7 +221,7 @@ class DryRunTests(unittest.TestCase):
 
             result = run(dry_run=True, offline_dir=temp,
                          env={"ANTHROPIC_API_KEY": "test", "ANTHROPIC_MODEL": "mock"}, transport=fake_transport)
-            self.assertEqual(len(result["changed"]), len(registry["documents"]))
+            self.assertEqual(len(result["changed"]), sum(d.get("kind") != "supplied_private" for d in registry["documents"]))
             self.assertEqual(result["tracks"], [])
 
 
